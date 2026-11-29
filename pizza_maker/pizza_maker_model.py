@@ -1,6 +1,7 @@
 import json
 import asyncio
-from pizza_maker import pizza_maker_user_input as ui
+import pizza_maker_user_input as ui
+import pizza_maker_updater_json as upd
 
 cheese = 5000
 order = {}
@@ -69,8 +70,7 @@ try:
 
                 admin_choice = ui.admin_choice_inp()
                 if admin_choice == "1":
-                    with open('orders.json', 'r', encoding='utf-8') as f:
-                        data = json.load(f)
+                    data = upd.load_orders()
 
                     for key in data:
                         print(key + ':')
@@ -82,20 +82,20 @@ try:
                     del_choice = ui.admin_del_choice()
                     if del_choice == "1":
                         user_del_index = ui.admin_del_index()
-                        with open('orders.json', 'r', encoding='utf-8') as file1:
-                            data = json.load(file1)
-                            if user_del_index in data:
-                                del data[user_del_index]
-                            for i in data:
-                                if i > user_del_index:
-                                    data = key_rename(data, i)
 
-                        with open("orders.json", "w", encoding="utf-8") as file:
-                            json.dump(data, file, ensure_ascii=False, indent=4)
+                        data = upd.load_orders()
+
+                        if user_del_index in data:
+                            del data[user_del_index]
+                        for i in data:
+                            if i > user_del_index:
+                                data = key_rename(data, i)
+
+                        upd.dump_orders(data)
+
                     elif del_choice == "2":
-                        order = {}
-                        with open("orders.json", "w", encoding="utf-8") as file:
-                            json.dump(order, file, ensure_ascii=False, indent=4)
+                        data = {}
+                        upd.dump_orders(data)
                     elif del_choice == "3":
                         pass
                     else:
@@ -103,6 +103,14 @@ try:
 
                 elif admin_choice == '3':
                     break
+
+                elif admin_choice == "4":
+                    data = upd.load_products()
+                    for i in data:
+                        data[i] = 5000
+                    upd.dump_products(data)
+                    print("запасы пополнены")
+                    
                 else:
                     print("введите от 1 до 3")
 
@@ -178,18 +186,19 @@ try:
 
         if pay in [1, 2]:
             if pay == 1:
-                with open("orders.json", "r", encoding="utf-8") as file:
-                    data = json.load(file)
-                    length = len(data)
-                    data.update({length: order})
-                with open("orders.json", "w", encoding="utf-8") as file:
-                    json.dump(data, file, ensure_ascii=False, indent=4)
-                with open("products.json", "r", encoding="utf-8") as file_1:
-                    data = json.load(file_1)
-                with open("products.json", "w", encoding="utf-8") as file_1:
-                    data["сыр"] = data["сыр"] - cheese_price
-                    json.dump(data, file_1, ensure_ascii=False, indent=4)
 
+                data_1 = upd.load_products()
+                if data_1["сыр"] >= cheese_price:
+                    data_1["сыр"] = data_1["сыр"] - cheese_price
+                    upd.dump_products(data_1)
+                else:
+                    print("заказ отменен: недостаточно продуктов на складе")
+                    return False
+
+                data = upd.load_orders()
+                length = len(data)
+                data.update({length: order})
+                upd.dump_orders(data)
 
                 print_check(pay_price)
                 print("оплата прошла успешно")
@@ -200,17 +209,20 @@ try:
                     print("недостаточно средств")
                     return 2
                 else:
-                    with open("orders.json", "r", encoding="utf-8") as file:
-                        data = json.load(file)
-                        length = len(data)
-                        data.update({length: order})
-                    with open("orders.json", "w", encoding="utf-8") as file:
-                        json.dump(data, file, ensure_ascii=False, indent=4)
-                    with open("products.json", "r", encoding="utf-8") as file1:
-                        data = json.load(file1)
-                    with open("products.json", "w", encoding="utf-8") as file_1:
-                        data["сыр"] = data["сыр"] - cheese_price
-                        json.dump(data, file_1, ensure_ascii=False, indent=4)
+
+                    data_1 = upd.load_products()
+                    if data_1["сыр"] >= cheese_price:
+                        data_1["сыр"] = data_1["сыр"] - cheese_price
+                        upd.dump_products(data_1)
+                    else:
+                        print("заказ отменен: недостаточно продуктов на складе")
+                        return False
+
+                    data = upd.load_orders()
+                    length = len(data)
+                    data.update({length: order})
+                    upd.dump_orders(data)
+
                     print_check(pay_price)
                     print(f"приятного аппетита!!! ваша сдача {cash - pay_price}")
 
