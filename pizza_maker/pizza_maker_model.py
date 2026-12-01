@@ -32,6 +32,7 @@ pizzas_3 = {
 
 try:
 
+
     def key_rename(dict1, key):
 
         lst1 = [i for i in dict1]
@@ -128,7 +129,11 @@ try:
         users_count = ui.input_users_count()
         if users_count > 0:
             for user_num in range(users_count):
-                order.update(await get_user_inf(user_num))
+                inf = await get_user_inf(user_num)
+                if inf[user_num]["age"] < 0 or inf[user_num]["age"] > 100:
+                    return "ERROR"
+                else:
+                    order.update(inf)
 
             for key in order:
                 print(f"{key + 1} : {order[key]}")
@@ -237,21 +242,3 @@ try:
 except ValueError:
     print("что то пошло не так")
 
-
-async def main():
-    while True:
-        try:
-            choice = ui.input_main_choice()
-            if choice == '1':
-                await make_order()
-            elif choice == '2':
-                await admin()
-            elif choice == '3':
-                break
-            elif choice == '5':
-                print(order)
-        except ValueError:
-            print("введи число от 1 до 4")
-
-
-asyncio.run(main())

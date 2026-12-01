@@ -30,6 +30,11 @@ def input_user_inf(user_number):
     user_age = int(input(f"введите возраст посетителя номер: {user_number + 1} --- "))
     return user_name, user_age
 
+def input_user_inf_1():
+    user_name = input(f"введите имя посетителя --- ")
+    user_age = input(f"введите возраст посетителя --- ")
+    return user_name, user_age
+
 def input_users_count():
     users_count = int(input("сколько друзей вы взяли с собой --- "))
     return users_count
