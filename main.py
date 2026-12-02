@@ -14,14 +14,12 @@ while True:
         x = input("colm(name mark age) --- ")
         y = int(input("row --- "))
         value = input("value --- ")
-        data = pd.read_csv("data.csv", delimiter=";", names=['name', 'mark', 'age'])
         data[x][y] = value
         print(data)
     elif choice == '2':
         x = input("colm(name mark age) --- ")
         y = int(input("row --- "))
-        data = pd.read_csv("data.csv", delimiter=";", names=['name', 'mark', 'age'])
-        data[x][y] = None
+        data[x][y] = ''
         print(data)
     elif choice == '4':
         break
