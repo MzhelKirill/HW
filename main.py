@@ -21,5 +21,7 @@ while True:
         y = int(input("row --- "))
         data[x][y] = ''
         print(data)
+    elif choice == '3':
+        print(data)
     elif choice == '4':
         break
