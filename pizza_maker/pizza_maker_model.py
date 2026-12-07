@@ -34,7 +34,7 @@ try:
 
     async def delay_for_making_pizza(delay, pizza):
         await asyncio.sleep(delay)
-        print(f"пицца {pizza} готова за {delay}")
+        print(f"пицца {pizza} готова за {delay} сек")
 
     def decor_check(input_func):
         def outer_func(price):
