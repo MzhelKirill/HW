@@ -1,9 +1,11 @@
+from pizza_maker_admin_password import *
+
 def admin_sing_in():
         login, password = input("entry login --- "), input("entry password")
-        if login == "admin" and password == "12345":
+        if login == "admin" and admin_password(password) == "АГДЗЕ":
             return True
         else:
-            return False, "wrong password"
+            return False
 
 def admin_choice_inp():
     admin_choice = input(f"""
