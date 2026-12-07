@@ -4,6 +4,14 @@ alphabet = {
     '23': 'Х', '24': 'Ц', '25': 'Ч', '26': 'Ш', '27': 'Щ', '28': 'Ъ', '29': 'Ы', '30': 'Ь', '31': 'Э', '32': 'Ю', '33': 'Я'
 }
 
+def admin_password(str):
     if str.isdigit():
+        res = []
+        for i in str:
+            res.append(alphabet[i])
+            print(res)
+        res = ''.join(res)
+        print(res)
+        return res
     else:
         return "INVALID PASSWORD"
