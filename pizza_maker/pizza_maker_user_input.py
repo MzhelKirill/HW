@@ -1,6 +1,17 @@
 from pizza_maker_admin_password import *
 from pizza_maker_admin_password import *
 
+def show_choice_inp():
+    choice = input("""
+1. показать все заказы
+2. показать (свое число) заказов
+--- """)
+    return choice
+
+def show_choice_inp_2():
+    choice = int(input("какое число заказов показать --- "))
+    return choice
+
 def admin_sing_in():
         login, password = input("entry login --- "), input("entry password")
         if login == "admin" and admin_password(password) == "АГДЗЕ":
@@ -21,7 +32,7 @@ def admin_del_choice():
     del_choice = input("""
 1. удалить заказ по индексу
 2. удалить все заказы
-""")
+--- """)
     return del_choice
 
 def admin_del_index():

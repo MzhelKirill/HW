@@ -20,13 +20,31 @@ async def admin():
 
             admin_choice = ui.admin_choice_inp()
             if admin_choice == "1":
-                data = upd.load_orders()
+                show_choice = ui.show_choice_inp()
+                if show_choice == "1":
+                    data = upd.load_orders()
 
-                for key in data:
-                    print(key + ':')
-                    for item in data[key]:
-                        print(f"   {item}: {data[key][item]}")
-                    print()
+                    for key in data:
+                        print(key + ':')
+                        for item in data[key]:
+                            print(f"   {item}: {data[key][item]}")
+                        print()
+                elif show_choice == "2":
+                    choice_2 = ui.show_choice_inp_2()
+                    data = upd.load_orders()
+                    if choice_2 < len(data):
+                        for key in range(choice_2):
+                            key = str(key)
+                            print(key + ':')
+                            for item in data[key]:
+                                print(f"   {item}: {data[key][item]}")
+                            print()
+                    else:
+                        for key in data:
+                            print(key + ':')
+                            for item in data[key]:
+                                print(f"   {item}: {data[key][item]}")
+                            print()
 
             elif admin_choice == '2':
                 del_choice = ui.admin_del_choice()
