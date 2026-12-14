@@ -1,5 +1,4 @@
-from pizza_maker_admin_password import *
-from pizza_maker_admin_password import *
+from pizza_great_admin_password import *
 
 def show_choice_inp():
     choice = input("""

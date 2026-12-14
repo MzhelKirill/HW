@@ -1,5 +1,5 @@
-import pizza_maker_user_input as ui
-import pizza_maker_updater_json as upd
+import pizza_great_user_input as ui
+import pizza_great_updater_json as upd
 
 
 def key_rename(dict1, key):

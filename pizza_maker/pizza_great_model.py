@@ -1,7 +1,7 @@
 import json
 import asyncio
-import pizza_maker_user_input as ui
-import pizza_maker_updater_json as upd
+import pizza_great_user_input as ui
+import pizza_great_updater_json as upd
 
 cheese = 5000
 order = {}
@@ -34,7 +34,7 @@ try:
 
     async def delay_for_making_pizza(delay, pizza):
         await asyncio.sleep(delay)
-        print(f"пицца {pizza} готова за {delay} сек")
+        print(f"пицца {pizza} готова")
 
     def decor_check(input_func):
         def outer_func(price):
